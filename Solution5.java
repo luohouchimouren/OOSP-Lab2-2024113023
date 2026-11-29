@@ -3,6 +3,14 @@ import java.util.Arrays;
 /**
  * 题目5：统计非空子序列的数量，使子序列最小值与最大值之和不超过 target。
  * 题目来源：https://github.com/HanchuanXu/OOSP-Lab2-2026
+ *
+ * 评审意见（评审人：2024113258 孙戴琛）：
+ * 1. 整体算法正确：排序后双指针 + 二分上界，时间复杂度 O(n log n)，取模与 long 防溢出处理到位。
+ * 2. 建议：pretreatment() 每次调用都会重算 2^i，若 nums 被多次调用可改为只计算一次（惰性初始化），
+ *    避免重复 O(MAX_N) 开销。
+ * 3. pretreatment() 与 binarySearch() 可以考虑收窄为 private；当前为 public 仅因测试类直接调用，
+ *    可改为通过 numSubseq() 间接测试，减少对外暴露的实现细节。
+ * 4. 已补充一个缺失的边界测试：nums 为 null 时返回 0（原测试未覆盖 null 分支）。
  */
 public class Solution5 {
     private static final int MOD = 1_000_000_007;

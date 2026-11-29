@@ -71,4 +71,26 @@ public class L2024113023_5_Test {
         }
         assertEquals(688423209, solution.numSubseq(nums, 2));
     }
+
+    /**
+     * 补充用例（评审人：2024113258 孙戴琛）
+     * 测试目的：覆盖 Solution5.numSubseq 中的 null 分支；
+     * 用例 nums=null, target=10，期望结果为 0。
+     */
+    @Test
+    public void testNullInputReturnsZero() {
+        Solution5 solution = new Solution5();
+        assertEquals(0, solution.numSubseq(null, 10));
+    }
+
+    /**
+     * 补充用例（评审人：2024113258 孙戴琛）
+     * 测试目的：验证 target 恰好小于最小元素两倍时无合法子序列；
+     * 用例 nums=[5,6,7], target=9 -> 2*5=10>9，期望结果为 0。
+     */
+    @Test
+    public void testTargetSmallerThanTwiceMin() {
+        Solution5 solution = new Solution5();
+        assertEquals(0, solution.numSubseq(new int[]{5, 6, 7}, 9));
+    }
 }
